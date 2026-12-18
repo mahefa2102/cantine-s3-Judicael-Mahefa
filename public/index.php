@@ -5,6 +5,12 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use App\Annulation;
+use App\Disponibilite;
+use App\Page;
+use App\Reservations;
+use App\Saisie;
+use App\Tarif;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -15,7 +21,6 @@ Flight::route('POST /reserver', function () {
     $pdo = Database::connexion();
     $saisie = Flight::request()->data->getData();
     $dateJour = Page::dateJour($saisie);
-
     $refus = Saisie::verifierR1($pdo, $saisie)
         ?? Saisie::verifierR2($saisie)
         ?? Disponibilite::verifierDelai($saisie, $dateJour)
@@ -26,19 +31,29 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
-    $id = Reservations::ajouter($pdo, $saisie, 0, $dateJour);
+    $montant = Tarif::montantReservation($pdo, $saisie, $dateJour);
+    $id = Reservations::ajouter($pdo, $saisie, $montant, $dateJour);
 
-    Page::afficher($pdo, $dateJour, "Réservation n° $id enregistrée (montant : 0 Ar).");
+    Page::afficher($pdo, $dateJour, "Réservation n° $id enregistrée : montant " . Page::ariary($montant) . '.');
 });
-    $pdo = Database::connexion();
 
-    Flight::render('accueil', [
-        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
-        'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-        'message' => null,        
-        'type' => 'succes',       
-        'saisie' => [],           
-        'dateJour' => '2026-03-02',
-    ]);
+Flight::route('POST /annuler/@id', function (string $id) {
+    $pdo = Database::connexion();
+    $dateJour = Page::dateJour(Flight::request()->data->getData());
+
+    try {
+        $resultat = Annulation::annuler($pdo, $id, $dateJour);
+    } catch (DomainException $e) {
+        Page::afficher($pdo, $dateJour, $e->getMessage(), 'erreur');
+        return;
+    }
+
+    Page::afficher(
+        $pdo,
+        $dateJour,
+        "Réservation n° $id annulée : remboursement de " . Page::ariary($resultat['remboursement'])
+        . " ({$resultat['pourcentage']} %)."
+    );
+});
 
 Flight::start();

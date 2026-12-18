@@ -4,11 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU004744 |mahefa2102 |
-| Étudiant B | | ETU004841 |mourade-coder |
+| Étudiant A | | ETU | |
+| Étudiant B | | ETU | |
 
 Adresse du dépôt public : 
-https://github.com/mahefa2102/cantine-s3-Judicael-Mahefa.git
 
 ---
 
@@ -20,6 +19,8 @@ https://github.com/mahefa2102/cantine-s3-Judicael-Mahefa.git
 Flight::route('POST /reserver', function () {
     $donnees = Flight::request()->data->getData();   // tableau : nom du champ => valeur
     $client = $donnees['client'] ?? '';              // '' si le champ est absent
+
+    // ... contrôles, enregistrement ...
 
     Flight::render('accueil', [
         // mêmes clés que dans la route GET / : reservations, menus, message, type, saisie, dateJour
@@ -86,11 +87,10 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 ## Réponses aux questions de réflexion
 
 ### Niveau 1
-1. Les contrôles du navigateur peuvent être contournés. Le serveur doit donc toujours vérifier les données reçues.
 
-2. La condition statut = 'confirmee' compte uniquement les réservations confirmées. Les réservations annulées ne bloquent pas les places.
-
-3. L'ordre R1, R2, R3, R4 garantit un seul message d'erreur à la fois et évite les comparaisons de dates incorrectes.
+1. 
+2. 
+3. 
 
 ### Niveau 2
 

@@ -176,8 +176,4 @@ Ouvrez le dépôt dans une **fenêtre de navigation privée** (sans être connec
 - le premier commit s'appelle « Projet de départ » ;
 - les commits des deux étudiants apparaissent ;
 - les étiquettes `niveau-1` et `niveau-2` existent ;
-<<<<<<< HEAD
 - le dossier `journal/` contient quatre fichiers : deux journaux par personne.
-=======
-- le dossier `journal/` contient quatre fichiers : deux journaux par personne.
->>>>>>> e2e0643773cc2d1dc4883eeb46a5a106318c0b2c

@@ -19,7 +19,8 @@ Une ligne par tâche (ou par correction importante).
 |18/12/2026|etape4 T1-niveau1|967536e |Mahefa, a testé le formulaire (contenue Route`POST /reserver`) |ça retourne une erreure quand les champs sont vides, bien respecter R2. Limite 5 jours de suite |
 |18/12/2026 |T2 |a3af8be |tester formulaire de saisie avec date|erreure: R2. Date n'existe pas, si cela marche la reservation s'enregistre |
 |18/12/2026 | T3| f413b54| tester les saisie du formulaire N1-15 à N1-24| aucune erreur |
-|18/12/2026|T4 | |A teste le code de B, B teste le code de A. Réponses aux questions. |voir dans NOTE.md |
+|18/12/2026|T4 |4080474 |A teste le code de B, B teste le code de A. Réponses aux questions. |voir dans NOTE.md |
+|18/12/2026|T5 | |T5 : R5, R6, R7, calcul du montant N2-01 à N2-09|lors de saisie du formulaire il y a une message|
 
 ## Difficultés rencontrées
 
