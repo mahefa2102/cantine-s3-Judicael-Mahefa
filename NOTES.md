@@ -4,11 +4,19 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
+<<<<<<< HEAD
 | Étudiant A | | ETU004744 |mahefa2102 |
 | Étudiant B | | ETU004841 |mourade-coder |
 
 Adresse du dépôt public : 
 https://github.com/mahefa2102/cantine-s3-Judicael-Mahefa.git
+=======
+| Étudiant A | | ETU | |
+| Étudiant B | | ETU | |
+
+Adresse du dépôt public : 
+
+>>>>>>> e2e0643773cc2d1dc4883eeb46a5a106318c0b2c
 ---
 
 ## Aide-mémoire
