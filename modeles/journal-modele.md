@@ -20,7 +20,8 @@ Une ligne par tâche (ou par correction importante).
 |18/12/2026 |T2 |a3af8be |tester formulaire de saisie avec date|erreure: R2. Date n'existe pas, si cela marche la reservation s'enregistre |
 |18/12/2026 | T3| f413b54| tester les saisie du formulaire N1-15 à N1-24| aucune erreur |
 |18/12/2026|T4 |4080474 |A teste le code de B, B teste le code de A. Réponses aux questions. |voir dans NOTE.md |
-|18/12/2026|T5 | |T5 : R5, R6, R7, calcul du montant N2-01 à N2-09|lors de saisie du formulaire il y a une message|
+|18/12/2026|T5 |479f827 |T5 : R5, R6, R7, calcul du montant N2-01 à N2-09|lors de saisie du formulaire il y a une message|
+|18/12/2026|T6 | |relecture de POST/annuler/@id et R8 (code A)|N2-10 a N2-19|
 
 ## Difficultés rencontrées
 
